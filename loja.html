@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adega Premium – Peça online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="loja.css" />
+    <script src="shared.js"></script>
+    <script src="loja.js" defer></script>
+  </head>
+  <body>
+    <div id="closed-banner" class="closed" hidden>🔒 A adega está fechada no momento — volte em breve para fazer o seu pedido.</div>
+
+    <header class="head">
+      <div class="head-in">
+        <a class="logo" href="loja.html"><span>🍷</span><b id="logo-name">Adega Premium</b></a>
+        <button class="mode-chip" data-act="mode" id="mode-chip"></button>
+        <label class="hsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Busque vinhos, espumantes, whisky..." autocomplete="off"></label>
+        <button class="hbtn" data-act="orders"><svg viewBox="0 0 24 24"><path d="M6 3h12l2 5H4zM4 8v13h16V8M9 12h6"/></svg><span>Pedidos</span><i class="pip" id="orders-pip" hidden></i></button>
+        <button class="hbtn cartbtn" data-act="cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10L20 7H6.5"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span id="cart-total">R$ 0,00</span><b class="cnt" id="cart-cnt">0</b></button>
+      </div>
+      <nav class="chips" id="chips" aria-label="Categorias"></nav>
+    </header>
+
+    <main class="wrap" id="shop"></main>
+
+    <footer class="foot">
+      <p><b>Beba com moderação.</b> Venda e entrega proibidas para menores de 18 anos. Documento com foto exigido na entrega.</p>
+      <p id="foot-info"></p>
+    </footer>
+
+    <div class="overlay" id="overlay" data-act="closePanel"></div>
+    <aside class="drawer" id="drawer" aria-live="polite"></aside>
+
+    <dialog id="dlg"><div id="dlg-body"></div></dialog>
+
+    <div class="gate" id="gate" hidden>
+      <div class="gate-card">
+        <div class="gate-ico">🍾</div>
+        <h2>Você tem 18 anos ou mais?</h2>
+        <p>Vendemos bebidas alcoólicas. É necessário ser maior de idade para continuar.</p>
+        <div class="gate-btns"><button class="btn gold" data-act="ageYes">Sim, tenho 18+</button><button class="btn ghost" data-act="ageNo">Não</button></div>
+        <small id="gate-no" hidden>Desculpe, o acesso é restrito a maiores de 18 anos.</small>
+      </div>
+    </div>
+    <div class="toasts" id="toasts"></div>
+  </body>
+</html>

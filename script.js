@@ -282,7 +282,7 @@ function crmList() {
   const list = db.customers.filter(c => !q || norm(`${c.name} ${c.email} ${c.phone} ${c.doc}`).includes(q));
   $('#clients').innerHTML = list.length ? list.map(c => { const st = custStats(c); return `
     <div class="card client"><div class="client-top"><div class="avatar">${esc(initials(c.name))}</div><div><b>${esc(c.name)}</b><small>${esc(c.doc || 'Sem documento')}</small></div></div>
-      <div class="muted" style="font-size:13px;line-height:1.7">${c.phone ? '📞 ' + esc(c.phone) + '<br>' : ''}${c.email ? '✉️ ' + esc(c.email) : ''}${c.notes ? '<br><i>' + esc(c.notes) + '</i>' : ''}</div>
+      <div class="muted" style="font-size:13px;line-height:1.7">${c.phone ? 'Tel.: ' + esc(c.phone) + '<br>' : ''}${c.email ? 'E-mail: ' + esc(c.email) : ''}${c.notes ? '<br><i>' + esc(c.notes) + '</i>' : ''}</div>
       <div class="stats"><div><small>Compras</small><b>${st.n}</b></div><div><small>Total gasto</small><b>${brl(st.total)}</b></div></div>
       <div class="actions" style="justify-content:flex-start"><button class="btn btn-ghost btn-sm" data-act="custSales" data-id="${c.id}">Histórico</button><button class="btn btn-ghost btn-sm" data-act="editCust" data-id="${c.id}">Editar</button><button class="btn btn-danger btn-sm" data-act="delCust" data-id="${c.id}">Eliminar</button></div></div>`; }).join('') : '<p class="muted">Nenhum cliente encontrado.</p>';
 }
@@ -394,9 +394,9 @@ function viewOrders() {
     <span class="grow"></span><a class="btn btn-ghost" href="loja.html" target="_blank">Abrir loja ↗</a></div>
     <div class="orders">${list.length ? list.map(o => { const nx = ordNext(o), st = ORD[o.status]; return `
     <div class="card order ${o.status === 'novo' ? 'new' : ''}"><div class="order-top"><b style="font-size:16px">Pedido #${o.num}</b><span class="badge ${st[1]}">${st[0]}</span></div>
-      <div class="muted" style="font-size:12px">${fdate(o.date)} · ${o.mode === 'retirada' ? '🏪 Retirada na loja' : '🛵 Entrega'}</div>
+      <div class="muted" style="font-size:12px">${fdate(o.date)} · ${o.mode === 'retirada' ? 'Retirada na loja' : 'Entrega'}</div>
       <div class="info"><b style="color:var(--ink)">${esc(o.customer.name)}</b> · ${esc(o.customer.phone)}${o.mode === 'entrega' ? `<br>${esc(o.address.street)}, ${esc(o.address.number)}${o.address.comp ? ' – ' + esc(o.address.comp) : ''}<br>${esc(o.address.district)}${o.address.ref ? ' · ' + esc(o.address.ref) : ''}` : ''}</div>
-      <ul>${o.items.map(i => `<li>${i.qty}× ${esc(i.name)}</li>`).join('')}</ul>
+      <ul class="ord-items">${o.items.map(i => { const p = find(i.id); return `<li>${p ? bottle(p) : ''}<span>${i.qty}× ${esc(i.name)}</span></li>`; }).join('')}</ul>
       <div class="muted" style="font-size:13px">${esc(o.method)}${o.change ? ' · troco para ' + brl(o.change) : ''}${o.coupon ? ' · cupom ' + esc(o.coupon) : ''}${o.fee ? ' · entrega ' + brl(o.fee) : ''}</div>
       <div class="order-top"><b style="font-size:18px;color:var(--wine)">${brl(o.total)}</b>
         <div class="pill-row">${o.status !== 'entregue' && o.status !== 'cancelado' ? `<button class="btn btn-danger btn-sm" data-act="cancelOrder" data-id="${o.id}">Cancelar</button>` : ''}${nx ? `<button class="btn btn-wine btn-sm" data-act="advance" data-id="${o.id}">${nx[1]}</button>` : ''}</div></div>
@@ -412,7 +412,7 @@ function updateBell() {
 }
 function renderBell() {
   const l = lowStock(), nn = db.orders.filter(o => o.status === 'novo').length;
-  $('#bell-menu').innerHTML = (nn ? `<button class="bell-item" data-act="goOrders"><span><b>${nn} novo(s) pedido(s) delivery</b></span><span class="badge b-bad">Ver</span></button>` : '') + `<h4>Alertas de stock</h4>` + (l.length ? l.map(p => `<button class="bell-item" data-act="goInv"><span><b>${esc(p.name)}</b></span><span class="badge ${p.stock ? 'b-warn' : 'b-bad'}">${p.stock ? p.stock + ' un.' : 'Esgotado'}</span></button>`).join('') : '<div class="bell-empty">Tudo em ordem 🎉</div>');
+  $('#bell-menu').innerHTML = (nn ? `<button class="bell-item" data-act="goOrders"><span><b>${nn} novo(s) pedido(s) delivery</b></span><span class="badge b-bad">Ver</span></button>` : '') + `<h4>Alertas de stock</h4>` + (l.length ? l.map(p => `<button class="bell-item" data-act="goInv"><span><b>${esc(p.name)}</b></span><span class="badge ${p.stock ? 'b-warn' : 'b-bad'}">${p.stock ? p.stock + ' un.' : 'Esgotado'}</span></button>`).join('') : '<div class="bell-empty">Tudo em ordem </div>');
 }
 function closePanels() {
   $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('on'); $('#cart')?.classList.remove('open'); $('#bell-menu').hidden = true;
@@ -471,7 +471,7 @@ window.addEventListener('storage', e => {
   const before = db.orders.filter(o => o.status === 'novo').length;
   db = loadDB();
   const after = db.orders.filter(o => o.status === 'novo').length;
-  if (after > before) toast('🛵 Novo pedido delivery recebido!');
+  if (after > before) toast('Novo pedido delivery recebido!');
   if (route === 'pdv') { renderGrid(); renderCart(); updateBell(); }
   else if (!$('#modal').open && !document.activeElement?.closest('#view input, #view select, #view textarea')) refresh();
   else updateBell();

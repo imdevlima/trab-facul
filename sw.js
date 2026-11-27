@@ -1,7 +1,7 @@
 /* Service worker: guarda o app em cache para funcionar offline. Aumente VERSION ao publicar mudanças. */
-const VERSION = 'soma-v1';
+const VERSION = 'soma-v6';
 const ARQUIVOS = ['./', 'index.html', 'loja.html', 'app.css', 'loja.css', 'style.css', 'fonts.css', 'shared.js', 'script.js', 'loja.js', 'manifest.json',
-  'icons/icon-192.png', 'icons/icon-512.png', ...[400, 500, 600, 700, 800].map(w => `fonts/inter-${w}.ttf`)];
+  'icons/icon-192.png', 'icons/icon-512.png', ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `images/p${n}.jpg`), ...[400, 500, 600, 700, 800].map(w => `fonts/inter-${w}.ttf`)];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));

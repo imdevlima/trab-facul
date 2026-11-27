@@ -9,6 +9,7 @@ const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 /* ---------- Garrafas em SVG ---------- */
 function bottle(p) {
+  if (p.img) return `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`;
   const c = p.color || '#5b1426';
   if (p.cat === 'Kits & Presentes') return '<svg viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="4" fill="#f5b83d"/><rect x="5" y="18" width="54" height="12" rx="3" fill="#ef4444"/><rect x="28" y="18" width="8" height="40" fill="#ef4444"/><path d="M32 18c-6-12-18-8-12-2 3 3 8 2 12 2Zm0 0c6-12 18-8 12-2-3 3-8 2-12 2Z" fill="#dc2626"/></svg>';
   if (p.cat === 'Espumantes') return `<svg viewBox="0 0 50 140"><path d="M20 2h10v6h-10z" fill="#d4a93a"/><path d="M20 8h10v30c0 12 14 18 14 40v56c0 6-5 8-19 8s-19-2-19-8V78c0-22 14-28 14-40z" fill="${c}"/><path d="M18 8h14v20H18z" fill="#d4a93a"/><rect x="9" y="84" width="32" height="34" rx="3" fill="#f4ecd2"/><rect x="13" y="92" width="24" height="3" fill="#b8902c"/><rect x="13" y="100" width="24" height="2" fill="#b8902c" opacity=".5"/></svg>`;
@@ -19,14 +20,14 @@ function bottle(p) {
 /* ---------- Dados ---------- */
 function seed() {
   const products = [
-    { id: 'p1', desc: 'Malbec encorpado, notas de ameixa e baunilha. Ótimo com carnes grelhadas.', name: 'Malbec Achaval 2021', cat: 'Vinhos Tintos', origin: 'Mendoza', vol: '750ml', price: 65, stock: 24, min: 6, color: '#4a0f26' },
-    { id: 'p2', desc: 'Clássico de Bordeaux, elegante e longo. Para ocasiões especiais.', promo: 299.9, name: 'Baron de Rothschild 19', cat: 'Vinhos Tintos', origin: 'Bordeaux', vol: '750ml', price: 340, stock: 8, min: 4, color: '#c9a45c' },
-    { id: 'p3', desc: 'Espumante leve e frutado, notas de maçã verde e pera. Perfeito para brindar.', promo: 69.9, name: 'Prosecco Valdobbiadene', cat: 'Espumantes', origin: 'Itália', vol: '750ml', price: 80, stock: 18, min: 6, color: '#2a3a1c' },
-    { id: 'p4', desc: 'Tinto espanhol com passagem por carvalho, taninos macios.', name: 'Rioja Crianza Tempranillo', cat: 'Vinhos Tintos', origin: 'Espanha', vol: '750ml', price: 95, stock: 4, min: 6, color: '#3a0d1c' },
-    { id: 'p5', desc: 'Single malt suave com notas de pera e carvalho. Servir puro ou com gelo.', promo: 259.9, name: 'Glenfiddich 12 Anos', cat: 'Destilados', origin: 'Escócia', vol: '750ml', price: 280, stock: 10, min: 3, color: '#3f6b2d' },
-    { id: 'p6', desc: 'Três vinhos selecionados pela casa numa caixa presente.', name: 'Kit Degustação 3 Vinhos', cat: 'Kits & Presentes', origin: 'Seleção da casa', vol: 'Kit', price: 250, stock: 12, min: 3, color: '#ef4444' },
-    { id: 'p7', desc: 'Brut fresco e cremoso, ideal para festas e aperitivos.', name: 'Chandon Brut', cat: 'Espumantes', origin: 'Mendoza', vol: '750ml', price: 120, stock: 15, min: 5, color: '#1d3a2a' },
-    { id: 'p8', desc: 'Tinto chileno macio, notas de especiarias e frutas negras.', name: 'Carménère Reserva', cat: 'Vinhos Tintos', origin: 'Chile', vol: '750ml', price: 58, stock: 0, min: 6, color: '#40101f' },
+    { id: 'p1', desc: 'Malbec encorpado, notas de ameixa e baunilha. Ótimo com carnes grelhadas.', name: 'Malbec Alamos 2005', img: 'images/p1.jpg', cat: 'Vinhos Tintos', origin: 'Mendoza', vol: '750ml', price: 65, stock: 24, min: 6, color: '#4a0f26' },
+    { id: 'p2', desc: 'Clássico de Bordeaux, elegante e longo. Para ocasiões especiais.', promo: 299.9, name: 'Château Lafite Rothschild 2002', img: 'images/p2.jpg', cat: 'Vinhos Tintos', origin: 'Bordeaux', vol: '750ml', price: 340, stock: 8, min: 4, color: '#c9a45c' },
+    { id: 'p3', desc: 'Espumante leve e frutado, notas de maçã verde e pera. Perfeito para brindar.', promo: 69.9, name: 'Prosecco Carpenè Malvolti', img: 'images/p3.jpg', cat: 'Espumantes', origin: 'Itália', vol: '750ml', price: 80, stock: 18, min: 6, color: '#2a3a1c' },
+    { id: 'p4', desc: 'Tinto espanhol com passagem por carvalho, taninos macios.', name: 'Ramón Bilbao Crianza', img: 'images/p4.jpg', cat: 'Vinhos Tintos', origin: 'Espanha', vol: '750ml', price: 95, stock: 4, min: 6, color: '#3a0d1c' },
+    { id: 'p5', desc: 'Single malt suave com notas de pera e carvalho. Servir puro ou com gelo.', promo: 259.9, name: 'Glenfiddich 12 Anos', img: 'images/p5.jpg', cat: 'Destilados', origin: 'Escócia', vol: '750ml', price: 280, stock: 10, min: 3, color: '#3f6b2d' },
+    { id: 'p6', desc: 'Três vinhos selecionados pela casa numa caixa presente.', name: 'Kit Degustação 3 Vinhos', img: 'images/p6.jpg', cat: 'Kits & Presentes', origin: 'Seleção da casa', vol: 'Kit', price: 250, stock: 12, min: 3, color: '#ef4444' },
+    { id: 'p7', desc: 'Brut fresco e cremoso, ideal para festas e aperitivos.', name: 'Chandon Brut', img: 'images/p7.jpg', cat: 'Espumantes', origin: 'Califórnia', vol: '750ml', price: 120, stock: 15, min: 5, color: '#1d3a2a' },
+    { id: 'p8', desc: 'Tinto chileno macio, notas de especiarias e frutas negras.', name: 'Carménère Hacienda Araucano', img: 'images/p8.jpg', cat: 'Vinhos Tintos', origin: 'Chile', vol: '750ml', price: 58, stock: 0, min: 6, color: '#40101f' },
   ];
   const customers = [
     { id: 'c1', name: 'Larissa Teixeira', phone: '(11) 94061-4737', email: 'larissa.cruz1234@email.com', doc: '123.456.789-09', notes: 'Prefere tintos encorpados.' },
@@ -49,9 +50,20 @@ function seed() {
 }
 function nfeKey() { let k = ''; for (let i = 0; i < 44; i++) k += Math.floor(Math.random() * 10); return k; }
 const DEFAULTS = { deliveryFee: 8, minOrder: 40, eta: '40-60 min', open: true, whatsapp: '(11) 94061-4737', address: 'Rua das Videiras, 120 – Centro' };
+/* Bancos antigos (sem foto): põe as fotos nos produtos de exemplo e atualiza os nomes antigos */
+const ANTIGOS = { p1: ['Malbec Achaval 2021'], p2: ['Baron de Rothschild 19'], p3: ['Prosecco Valdobbiadene', 'Prosecco 900 Valdobbiadene'], p4: ['Rioja Crianza Tempranillo'], p8: ['Carménère Reserva'] };
+function addFotos(d) {
+  const novo = Object.fromEntries(seed().products.map(p => [p.id, p]));
+  d.products.forEach(p => {
+    const n = novo[p.id]; if (!n) return;
+    if ((ANTIGOS[p.id] || []).includes(p.name)) { p.name = n.name; p.origin = n.origin; }
+    if (!p.img && p.name === n.name) p.img = n.img;
+  });
+}
 function loadDB() {
   let d; try { d = JSON.parse(localStorage.getItem(KEY)); } catch {}
   if (!d || !d.products) d = seed();
+  addFotos(d);
   d.orders ||= []; d.settings = { ...DEFAULTS, nextOrder: 1, ...d.settings, whatsapp: DEFAULTS.whatsapp };
   return d;
 }
